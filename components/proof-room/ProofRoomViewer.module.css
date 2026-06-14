@@ -1,0 +1,135 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 70px;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1036 / 567;
+  overflow: visible;
+}
+
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+  border-radius: 0.5rem;
+}
+
+/* Soft cone of light falling from the bulb onto the folder */
+.beam {
+  position: absolute;
+  inset: -30% -10% -10% -10%;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 0%,
+    rgba(255, 220, 150, 0.5) 0%,
+    rgba(255, 200, 110, 0.22) 40%,
+    rgba(255, 190, 90, 0) 75%
+  );
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+/* Brightens the folder artwork itself, like light landing on it */
+.litFolder {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+  opacity: 0;
+  background: rgba(255, 214, 130, 0.1);
+  mix-blend-mode: screen;
+  backdrop-filter: brightness(1.35) saturate(1.2);
+  -webkit-backdrop-filter: brightness(1.35) saturate(1.2);
+  box-shadow: inset 0 0 26px rgba(255, 214, 130, 0.25);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hotspot:hover .beam,
+.hotspot:focus-visible .beam {
+  opacity: 1;
+}
+
+.hotspot:hover .litFolder,
+.hotspot:focus-visible .litFolder {
+  opacity: 1;
+}
+
+.hotspot:focus-visible {
+  outline: none;
+}
+
+/* Hanging bulb + wire above each folder */
+.bulbGroup {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.bulbIcon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: rgba(255, 255, 255, 0.35);
+  transition:
+    color 0.3s ease,
+    filter 0.3s ease;
+}
+
+.wire {
+  width: 1px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background 0.3s ease;
+}
+
+/* Light up the bulb + wire when the matching folder is hovered */
+.frame:has([data-region="fmcg"].hotspot:hover) [data-region="fmcg"].bulbIcon,
+.frame:has([data-region="auto"].hotspot:hover) [data-region="auto"].bulbIcon,
+.frame:has([data-region="agri"].hotspot:hover) [data-region="agri"].bulbIcon,
+.frame:has([data-region="building-materials"].hotspot:hover) [data-region="building-materials"].bulbIcon,
+.frame:has([data-region="electricals"].hotspot:hover) [data-region="electricals"].bulbIcon,
+.frame:has([data-region="health"].hotspot:hover) [data-region="health"].bulbIcon,
+.frame:has([data-region="rural-services"].hotspot:hover) [data-region="rural-services"].bulbIcon {
+  color: #fff3d0;
+  filter:
+    drop-shadow(0 0 6px #ffe8a8)
+    drop-shadow(0 0 16px #ffc35a)
+    drop-shadow(0 0 32px #ffae33);
+}
+
+.frame:has([data-region="fmcg"].hotspot:hover) [data-region="fmcg"].wire,
+.frame:has([data-region="auto"].hotspot:hover) [data-region="auto"].wire,
+.frame:has([data-region="agri"].hotspot:hover) [data-region="agri"].wire,
+.frame:has([data-region="building-materials"].hotspot:hover) [data-region="building-materials"].wire,
+.frame:has([data-region="electricals"].hotspot:hover) [data-region="electricals"].wire,
+.frame:has([data-region="health"].hotspot:hover) [data-region="health"].wire,
+.frame:has([data-region="rural-services"].hotspot:hover) [data-region="rural-services"].wire {
+  background: linear-gradient(to bottom, #ffe8a8, rgba(255, 200, 90, 0.15));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam,
+  .litFolder,
+  .bulbIcon,
+  .wire {
+    transition: none;
+  }
+}
